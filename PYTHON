@@ -1,0 +1,39 @@
+import time
+import random
+
+questions = [
+    "Is the sky blue? (yes/no): ",
+    "Do you like coding? (yes/no): ",
+    "Have you ever lied today? (yes/no): ",
+    "Is 2 + 2 equal to 4? (yes/no): "
+]
+
+score = 0
+
+print("🕵️ Digital Lie Detector")
+print("Answer quickly. Overthinking is suspicious...\n")
+
+for q in random.sample(questions, 3):
+    start = time.time()
+    answer = input(q).lower().strip()
+    end = time.time()
+
+    response_time = end - start
+
+    if response_time > 3:
+        score += 2
+    elif response_time > 1.5:
+        score += 1
+
+    if answer not in ["yes", "no"]:
+        score += 2
+
+print("\n🔍 Analysis complete...\n")
+time.sleep(1)
+
+if score <= 1:
+    print("✅ Verdict: Truthful")
+elif score <= 3:
+    print("⚠️ Verdict: Slightly Suspicious")
+else:
+    print("🚨 Verdict: Very Suspicious")
